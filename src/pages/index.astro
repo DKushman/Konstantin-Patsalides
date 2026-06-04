@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Preloader from '../components/Preloader.astro';
+import WorkGallery from '../components/WorkGallery.astro';
+
+const heroImage =
+	'https://res.cloudinary.com/dqcdbdt4v/image/upload/v1772028127/joey_me8ade.jpg';
+---
+
+<BaseLayout title="Home" preload>
+	<Preloader />
+	<section class="hero">
+		<div class="hero__text">
+			<div class="hero__head">
+				<h1 class="hero__title">
+					<span class="hero__title-reveal">
+						<span class="hero__title-text">Joey</span>
+					</span>
+				</h1>
+				<p class="hero__intro">
+				<span class="hero__intro-reveal" style="--intro-i: 0"><span class="hero__intro-text">Ich</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 1"><span class="hero__intro-text">gestalte</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 2"><span class="hero__intro-text">digitale</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 3"><span class="hero__intro-text">Erlebnisse</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 4"><span class="hero__intro-text">mit</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 5"><span class="hero__intro-text">klarem</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 6"><span class="hero__intro-text">Fokus</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 7"><span class="hero__intro-text">auf</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 8"><span class="hero__intro-text">Typografie,</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 9"><span class="hero__intro-text">Bewegung</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 10"><span class="hero__intro-text">und</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 11"><span class="hero__intro-text">Performance</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 12"><span class="hero__intro-text">für</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 13"><span class="hero__intro-text">Marken,</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 14"><span class="hero__intro-text">die</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 15"><span class="hero__intro-text">online</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 16"><span class="hero__intro-text">sichtbar</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 17"><span class="hero__intro-text">sein</span></span>
+				<span class="hero__intro-reveal" style="--intro-i: 18"><span class="hero__intro-text">wollen.</span></span>
+				</p>
+			</div>
+			<div class="hero__meta">
+				<p>Web Designer &amp; Digital Creative</p>
+				<a href="#work">Selected Work ↓</a>
+			</div>
+		</div>
+		<div class="hero__media">
+			<img src={heroImage} alt="Joey" width="800" height="1000" />
+			<span aria-hidden="true">+</span>
+		</div>
+	</section>
+	<WorkGallery />
+	<section id="work" style="background: #fff; height: 100dvh;">
+
+	</section>
+</BaseLayout>

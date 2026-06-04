@@ -1,0 +1,93 @@
+---
+const cloudinaryBase =
+	'https://res.cloudinary.com/dqcdbdt4v/image/upload';
+
+const img = (w: number, h: number) =>
+	`${cloudinaryBase}/c_fill,w_${w},h_${h},q_auto,f_auto/v1772028127/joey_me8ade.jpg`;
+
+/** 3 Spalten — unterschiedliche Höhen für Cosmos-Masonry-Feeling */
+const columns = [
+	[
+		{ title: 'Brand Identity', src: img(480, 640), width: 480, height: 640 },
+		{ title: 'Editorial Web', src: img(480, 360), width: 480, height: 360 },
+		{ title: 'Motion Study', src: img(480, 520), width: 480, height: 520 },
+	],
+	[
+		{ title: 'Digital Experience', src: img(480, 400), width: 480, height: 400 },
+		{ title: 'Campaign Art', src: img(480, 720), width: 480, height: 720 },
+		{ title: 'UI System', src: img(480, 480), width: 480, height: 480 },
+		{ title: 'Poster Series', src: img(480, 560), width: 480, height: 560 },
+	],
+	[
+		{ title: 'Photography', src: img(480, 800), width: 480, height: 800 },
+		{ title: 'Packaging', src: img(480, 440), width: 480, height: 440 },
+		{ title: 'Landing Page', src: img(480, 600), width: 480, height: 600 },
+	],
+] as const;
+---
+
+<section
+	id="work"
+	class="work-gallery"
+	aria-labelledby="work-heading"
+>
+	<div class="work-gallery__head">
+		<h2 id="work-heading" class="work-gallery__title">Selected Work</h2>
+		<p class="work-gallery__lead">Scroll to explore</p>
+	</div>
+
+	<div class="work-gallery__stage">
+		<div class="work-gallery__grid">
+			{
+				columns.map((items, columnIndex) => (
+					<ul
+						class:list={[
+							'work-gallery__col',
+							columnIndex === 1
+								? 'work-gallery__col--center'
+								: 'work-gallery__col--outer',
+						]}
+						id={`work-gallery-col-${columnIndex + 1}`}
+					>
+						{items.map((item, itemIndex) => (
+							<li
+								class="work-gallery__item"
+								id={`work-gallery-item-${columnIndex + 1}-${itemIndex + 1}`}
+							>
+								<figure class="work-gallery__figure">
+									<img
+										class="work-gallery__img"
+										src={item.src}
+										alt={item.title}
+										width={item.width}
+										height={item.height}
+										loading="lazy"
+										decoding="async"
+									/>
+									<figcaption class="work-gallery__caption">
+										{item.title}
+									</figcaption>
+								</figure>
+							</li>
+						))}
+					</ul>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	import { initWorkGalleryParallax } from '../scripts/work-gallery-parallax';
+
+	let teardown = initWorkGalleryParallax();
+
+	document.addEventListener('astro:page-load', () => {
+		teardown();
+		teardown = initWorkGalleryParallax();
+	});
+
+	document.addEventListener('astro:before-swap', () => {
+		teardown();
+	});
+</script>
